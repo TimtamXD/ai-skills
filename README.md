@@ -7,6 +7,15 @@ Tim's Claude skills: standing rules for how Claude builds software.
 | [`acknowledging-code-quality`](skills/acknowledging-code-quality/SKILL.md) | Test-first TDD, tests a product manager can read, clean code and architecture, and a wcgw review of what will go wrong before work is called done. Every reply opens with `**✅ [acknowledging-code-quality] 🧪**`. |
 | [`acknowledging-user-flow`](skills/acknowledging-user-flow/SKILL.md) | Anything a person sees or does is designed in Claude Design first, then reviewed by the design lead, UI/UX and the experts for that topic, then built from the design. Replies open with `**🧭 [acknowledging-user-flow] 🎨** Experts: …`. |
 | [`finance-expert-panel`](skills/finance-expert-panel/SKILL.md) | Reviews personal-finance app work with the experts its topic needs (design, budgeting, wealth, UI/UX, values, accountant, tax, policy, economics, clean code), on Haiku, from one shared review pack, then merges their verdicts into one proposal. |
+| [`build-it`](skills/build-it/SKILL.md) | Plans, builds and ships a change as a stack of small PRs: measures the problem in production first, slices of at most 150 lines, and review-it's two reviewers on the plan and every slice. |
+| [`code-bubbles`](skills/code-bubbles/SKILL.md) | Walks a reader through real code, or a design, one move at a time, with a speech bubble over each line or field. |
+| [`explain-it`](skills/explain-it/SKILL.md) | Says what a change does in as few words as possible: PR descriptions, commit messages, replies, and a TL;DR plus one small example for any PR or term. |
+| [`gaq`](skills/gaq/SKILL.md) | Give as questions: swaps a long answer for a short quiz the reader works through, then shows what each answer means. |
+| [`investigate`](skills/investigate/SKILL.md) | Looks into a production issue from the data, not the code: the record's history, the warehouse, request logs, then a root cause and the check that would have caught it. |
+| [`respond-it`](skills/respond-it/SKILL.md) | Works through the review comments on a PR or stack: checks each point, fixes the pattern rather than the one case, and drafts two-sentence replies. |
+| [`review-it`](skills/review-it/SKILL.md) | Reviews a PR with two reviewers side by side, what breaks and design. Every finding is proven before it's drafted, and each one is logged so the reviewers' track record and lessons grow. |
+| [`test-me`](skills/test-me/SKILL.md) | Quizzes you on a change, one question at a time, until you can explain it without help. |
+| [`walk-me`](skills/walk-me/SKILL.md) | Walks you through a PR too big to follow: a TL;DR, the few ideas you need, then a page that tours the change chapter by chapter. |
 
 ## Mods
 
@@ -39,7 +48,7 @@ cp -r ai-skills/skills/* ~/.claude/skills/
 cp ai-skills/agents/* ~/.claude/agents/
 ```
 
-On Windows, copy the skill folders into `%USERPROFILE%\.claude\skills\` and the agents into `%USERPROFILE%\.claude\agents\`. Claude Code picks them up in new sessions. Each skill folder holds one `SKILL.md`. `acknowledging-code-quality` section 2a holds the rules that keep checks cheap on tokens: quiet output, narrow test runs while working, and heavy gates once per merge. Section 2b keeps a full build plus all tests under 10 minutes, with branches checking side by side. `agents/` holds the `wcgw` agent that `acknowledging-code-quality` runs.
+On Windows, copy the skill folders into `%USERPROFILE%\.claude\skills\` and the agents into `%USERPROFILE%\.claude\agents\`. Claude Code picks them up in new sessions. Each skill folder holds a `SKILL.md`, and some hold the scripts and briefs it uses. The work skills (build-it, explain-it, investigate, respond-it, review-it, test-me, walk-me) read a project's `CLAUDE.md` for its tools, standards and data, and a few read a project file they keep beside them, such as review-it's `project.md`, when it's there. `acknowledging-code-quality` section 2a holds the rules that keep checks cheap on tokens: quiet output, narrow test runs while working, and heavy gates once per merge. Section 2b keeps a full build plus all tests under 10 minutes, with branches checking side by side. `agents/` holds the `wcgw` agent that `acknowledging-code-quality` runs.
 
 ## Token budget kit
 
