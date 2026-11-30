@@ -103,7 +103,7 @@ In chat: a one-line verdict (blocking or not, and why), then each comment as a l
 Then stop. Post only on an explicit "approve". Feedback on a draft is not approval: revise, preview again, wait again. Raise two choices the user may not have thought of:
 
 - **Event.** Default `COMMENT`. `APPROVE` and `REQUEST_CHANGES` are the user's call.
-- **Their pending review.** The API cannot add to it, so they submit it first or yours goes up separately.
+- **Their pending review.** Add the drafted comments to it rather than posting a second review: GraphQL `addPullRequestReviewThread` with the review's `node_id`, `path`, `line`, `side: RIGHT` and `body`. REST can't add to it. It stays pending until they submit it.
 
 ## 10. Post
 
