@@ -69,6 +69,7 @@ A reviewer's finding is a claim until you see it yourself.
 1. Rerun its proof: the command, query or test it ran, or walk its `file:line` chain link by link. Keep it only when the output or the code shows the failure, and label it `ran` or `walked`. Anything less goes to Dropped, with why.
 2. Size it with [production data](../build-it/evidence.md): how often the path runs, how many records would land in the bad state, whether it already happens. A bug on a twice-a-year path is a nit; on a daily path it blocks. Drop it when the number says it does not matter.
 3. Re-check every dismissal that rests on "consistent with existing code" or "not worth the lines", and every dismissal of a point a lesson or a brief already names. Real points hide there, and a one-file read often shows the dismissal was wrong.
+4. Keep every walked breach of DRY, YAGNI or the naming rule as a `Design:` finding, per the [tiers](checklist.md#tiers). The team's reviewers post these on every PR (`project.md` says who, when this folder has one), so never drop one as taste, a nit or not worth a comment.
 
 Check CI with `gh pr checks <n>`. A finding that would break the build on a green PR is almost always a misreading.
 
@@ -92,6 +93,8 @@ Then a blank line and `Reviewed by claude code ✳️`.
 - A diff over 165 lines with a clear seam gets one line in the review body naming the split. No seam, no line.
 
 Read the set back as the author would, with only the diff open: each comment stands alone, its anchor shows what it says, no two overlap, and each names a consequence, not an observation. Drop anything the evidence softened.
+
+Then say every comment and the review body plainly with `/pstack:bro`: write the drafted set as your message, invoke the `pstack:bro` skill, and use its restatement in the preview and the post. Keep each prefix, anchor, number, link and `file:line`; only the words change. Without pstack, apply its rule yourself: no jargon, simpler and shorter, as one person talking to another.
 
 ## 9. Preview and wait
 

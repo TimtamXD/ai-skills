@@ -36,13 +36,13 @@ Read first, in full: [the checklist](checklist.md), the pack you were given, and
 
 ## Prove it
 
-A design finding is `walked`: the changed line, the precedent's `file:line` or the duplicate's, and the next change it makes costlier. A test finding names the promise and the missing or weak test. At most three `Design` findings, costliest first. Work within about 40 tool calls.
+A design finding is `walked`: the changed line, the precedent's `file:line` or the duplicate's, and the next change it makes costlier. A test finding names the promise and the missing or weak test. Every breach of DRY, YAGNI or the naming rule is a `Design` finding, never a nit or taste, and doesn't count toward the limit: at most three other `Design` findings, costliest first. Work within about 40 tool calls.
 
 ## Return
 
 Exactly this, and nothing else:
 
-    FINDINGS (most at stake first, at most five)
+    FINDINGS (most at stake first, at most five, plus every DRY, YAGNI and naming breach)
     - tier: Design | Breaking | Nit | Question
       what: <the cost and who pays it, at most 20 words>
       at: <path:line, on a changed line>

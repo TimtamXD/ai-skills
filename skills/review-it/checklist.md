@@ -41,8 +41,8 @@ Right: "A customer with no active subscription is now shown as Active."
 | `Breaking:` | Provable from artifacts alone: it contradicts the spec or a test, or a reachable path ends in a bad state. Doubt about whether the outcome is wanted never demotes it; ask the question instead. |
 | `Security:` | A security hole the change introduces. |
 | `Risk:` | A concrete path exists but depends on data you have not settled. Try production first; it usually promotes or drops the finding. Add numbered steps to observe it, ten words each, never steps to fix it. |
-| `Design:` | An architecture, clean code or data shape finding, with its cost. At most three per review. |
-| `Nit:` | A name, comment, test name or message the change has made false, or a breach of the [test rules](design.md#tests). 20 words at most. Droppable. |
+| `Design:` | An architecture, clean code or data shape finding, with its cost. Every breach of DRY, YAGNI or the naming rule in the [principles](#principles) is one too, whatever its size, and is never dropped as taste or a nit: a rule stated twice, anything this PR adds that nothing in it uses, a vague name, or a name the change made false. At most three others per review. |
+| `Nit:` | A comment, test name or message the change has made false, or a breach of the [test rules](design.md#tests). 20 words at most. Droppable. |
 | `Question:` | The one question only the author or the business can answer, mostly about the business or the strategy. |
 
 Never drop a finding because it is hard to say in 25 words. Cut the code path, name the outcome, and it will fit.
